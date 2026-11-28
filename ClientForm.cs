@@ -13,6 +13,7 @@ namespace YMH219_ChatApp
             btnConnect.Click += BtnConnect_Click;
             btnDisconnect.Click += BtnDisconnect_Click;
             btnSend.Click += BtnSend_Click;
+            btnSave.Click += BtnSave_Click;
             FormClosing += ClientForm_FormClosing;
 
             _client.MessageReceived += Client_MessageReceived;
@@ -85,6 +86,35 @@ namespace YMH219_ChatApp
                 txtMessage.Clear();
 
             txtMessage.Focus();
+        }
+
+        private void BtnSave_Click(object? sender, EventArgs e)
+        {
+            if (lstMessages.Items.Count == 0)
+            {
+                ShowWarning("Kaydedilecek mesaj yok.");
+                return;
+            }
+
+            using SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "Metin dosyası (*.txt)|*.txt";
+            dialog.FileName = $"sohbet_{DateTime.Now:yyyy-MM-dd_HHmm}.txt";
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                string[] lines = lstMessages.Items.Cast<string>().ToArray();
+                File.WriteAllLines(dialog.FileName, lines);
+                MessageBox.Show("Mesaj geçmişi kaydedildi.", "Bilgi",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                MessageBox.Show("Dosya kaydedilemedi: " + ex.Message, "Hata",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void ClientForm_FormClosing(object? sender, FormClosingEventArgs e)

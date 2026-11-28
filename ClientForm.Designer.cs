@@ -40,6 +40,7 @@ namespace YMH219_ChatApp
             txtMessage = new TextBox();
             btnSend = new Button();
             lblStatus = new Label();
+            btnSave = new Button();
             ((System.ComponentModel.ISupportInitialize)numPort).BeginInit();
             SuspendLayout();
             //
@@ -148,11 +149,21 @@ namespace YMH219_ChatApp
             lblStatus.TabIndex = 11;
             lblStatus.Text = "Durum: Bağlı değil";
             //
+            // btnSave
+            //
+            btnSave.Location = new Point(390, 445);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(118, 27);
+            btnSave.TabIndex = 12;
+            btnSave.Text = "Geçmişi Kaydet";
+            btnSave.UseVisualStyleBackColor = true;
+            //
             // ClientForm
             //
             AcceptButton = btnSend;
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(520, 480);
+            Controls.Add(btnSave);
             Controls.Add(lblStatus);
             Controls.Add(btnSend);
             Controls.Add(txtMessage);
@@ -189,5 +200,6 @@ namespace YMH219_ChatApp
         private TextBox txtMessage;
         private Button btnSend;
         private Label lblStatus;
+        private Button btnSave;
     }
 }
